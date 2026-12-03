@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>احجز تجربتك</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">THE EXPERIENCE</a>
+
+    <a href="index.html" class="nav-button">الرئيسية</a>
+
+</header>
+
+<section class="booking-section">
+
+    <div class="booking-heading">
+
+        <span class="small-title">YOUR NEXT EXPERIENCE</span>
+
+        <h1>احجز موعدك</h1>
+
+        <p>خطوة واحدة تفصلك عن تجربة استثنائية.</p>
+
+    </div>
+
+    <div class="booking-card">
+
+        <form id="bookingForm">
+
+            <label for="name">الاسم الكامل</label>
+
+            <input type="text" id="name" placeholder="اكتب اسمك" required>
+
+            <label for="phone">رقم الجوال</label>
+
+            <input type="tel" id="phone" placeholder="05xxxxxxxx"
+
+                   pattern="05[0-9]{8}" required>
+
+            <label for="visitors">عدد الزوار</label>
+
+            <select id="visitors" required>
+
+                <option value="">اختر عدد الزوار</option>
+
+                <option value="1">شخص واحد</option>
+
+                <option value="2">شخصان</option>
+
+                <option value="3">3 أشخاص</option>
+
+                <option value="4">4 أشخاص</option>
+
+                <option value="5">5 أشخاص</option>
+
+            </select>
+
+            <button type="submit" class="main-button">
+
+                تأكيد الحجز
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+
+    THE EXPERIENCE © 2027
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
