@@ -1,6 +1,6 @@
 const form = document.getElementById("bookingForm");
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
@@ -22,8 +22,52 @@ form.addEventListener("submit", function(event) {
 
     };
 
-    localStorage.setItem("booking", JSON.stringify(booking));
+    const button = form.querySelector("button");
 
-    window.location.href = "confirmation.html";
+    button.disabled = true;
+
+    button.textContent = "جارٍ تأكيد الحجز...";
+
+    try {
+
+        const response = await fetch("https://formspree.io/f/xkjbrbzy", {
+
+            method: "POST",
+
+            body: new FormData(form),
+
+            headers: {
+
+                "Accept": "application/json"
+
+            }
+
+        });
+
+        if (response.ok) {
+
+            localStorage.setItem("booking", JSON.stringify(booking));
+
+            window.location.href = "confirmation.html";
+
+        } else {
+
+            alert("تعذر إرسال الحجز، حاولي مرة ثانية.");
+
+            button.disabled = false;
+
+            button.textContent = "تأكيد الحجز";
+
+        }
+
+    } catch (error) {
+
+        alert("حدث خطأ في الاتصال، حاولي مرة ثانية.");
+
+        button.disabled = false;
+
+        button.textContent = "تأكيد الحجز";
+
+    }
 
 });
